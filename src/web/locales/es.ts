@@ -4,6 +4,8 @@ export const es = {
     subtitle: 'Evaluación y Comparación Técnica de Cotizaciones',
     requirementLabel: 'Requisito mínimo',
     fxLabel: 'Cambio ficticio',
+    applyParams: 'Aplicar',
+    applyingParams: 'Aplicando...',
     aiModeLive: 'OpenAI activo',
     aiModeOffline: 'Modo replay (sin API key)',
     addQuote: 'Agregar cotización',
@@ -59,8 +61,8 @@ export const es = {
     deltaDays: '+{{count}} d',
   },
   reasons: {
-    POWER_MEETS_COP_REQUIREMENT: 'Cumple >= 1.200 kW COP',
-    POWER_BELOW_COP_REQUIREMENT: 'Potencia inferior a 1.200 kW COP',
+    POWER_MEETS_COP_REQUIREMENT: 'Cumple >= {{minPower}} kW COP',
+    POWER_BELOW_COP_REQUIREMENT: 'Potencia inferior a {{minPower}} kW COP',
     POWER_UNIT_OR_RATING_NOT_COMPARABLE:
       'No comparable: kVA PRP no equivale a kW COP (sin cos φ ni derating ISO 8528)',
     MISSING_POWER_SPEC: 'Falta especificación de potencia',
@@ -70,7 +72,7 @@ export const es = {
     UNVERIFIED_SOURCE_QUOTE: 'Cita fuente no verificada',
     EXACT_DUPLICATE_SHA256: 'Duplicado exacto (SHA-256 idéntico)',
     STRUCTURAL_DUPLICATE: 'Duplicado estructural (mismos parámetros)',
-    FX_CONVERTED_EUR_TO_USD: 'Convertido EUR → USD (1,10)',
+    FX_CONVERTED_EUR_TO_USD: 'Convertido EUR → USD ({{fxRate}})',
   },
   inspector: {
     title: 'Evidencia de fuente',

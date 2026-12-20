@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Cpu, FileBarChart2, Mail, Plus, RotateCcw, Scale, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExtractedField, Locale, QuoteDocument } from '../contracts/index.js';
 import { api } from './api.js';
@@ -19,6 +19,8 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('comparison');
   const [addOpen, setAddOpen] = useState(false);
+  const [minPowerInput, setMinPowerInput] = useState('1200');
+  const [fxInput, setFxInput] = useState('1.10');
   const [inspected, setInspected] = useState<{
     document: QuoteDocument;
     field: ExtractedField | null;
@@ -28,6 +30,13 @@ export function App() {
     queryKey: ['workspace'],
     queryFn: api.getWorkspace,
   });
+
+  useEffect(() => {
+    if (workspaceQuery.data?.rfq) {
+      setMinPowerInput(workspaceQuery.data.rfq.minPowerKwCop);
+      setFxInput(workspaceQuery.data.rfq.fxEurToUsd);
+    }
+  }, [workspaceQuery.data?.rfq]);
 
   const reportQuery = useQuery({
     queryKey: ['report', locale],
@@ -56,6 +65,11 @@ export function App() {
   const updateDraftMutation = useMutation({
     mutationFn: ({ id, input }: { id: string; input: Parameters<typeof api.updateDraft>[1] }) =>
       api.updateDraft(id, input),
+    onSuccess: refreshAll,
+  });
+
+  const updateRfqMutation = useMutation({
+    mutationFn: api.updateRfq,
     onSuccess: refreshAll,
   });
 
@@ -129,20 +143,64 @@ export function App() {
           </div>
         </div>
 
-        {/* RFQ Spec bar */}
+        {/* Editable RFQ Spec bar */}
         <div className="border-t border-slate-100 bg-slate-50/80">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 text-xs text-slate-700 sm:px-6">
-            <div>
-              <span className="font-semibold text-slate-900">{t('app.requirementLabel')}:</span>{' '}
-              <span className="font-mono font-semibold text-emerald-800">
-                &gt;= {rfq.minPowerKwCop} kW COP
+          <form
+            onSubmit={(e: FormEvent) => {
+              e.preventDefault();
+              updateRfqMutation.mutate({
+                minPowerKwCop: minPowerInput.trim().replace(',', '.'),
+                fxEurToUsd: fxInput.trim().replace(',', '.'),
+              });
+            }}
+            className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 text-xs text-slate-700 sm:px-6"
+          >
+            <label className="inline-flex items-center gap-1.5">
+              <span className="font-semibold text-slate-900">{t('app.requirementLabel')}:</span>
+              <span className="font-mono font-semibold text-emerald-800">&gt;=</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                value={minPowerInput}
+                onChange={(e) => setMinPowerInput(e.target.value)}
+                aria-label={t('app.requirementLabel')}
+                className="w-24 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs font-semibold text-emerald-800 focus:border-slate-900 focus:outline-none"
+              />
+              <span className="font-mono font-semibold text-emerald-800">kW COP</span>
+            </label>
+
+            <label className="inline-flex items-center gap-1.5">
+              <span className="font-semibold text-slate-900">{t('app.fxLabel')}:</span>
+              <span className="font-mono">1 EUR =</span>
+              <input
+                type="text"
+                inputMode="decimal"
+                value={fxInput}
+                onChange={(e) => setFxInput(e.target.value)}
+                aria-label={t('app.fxLabel')}
+                className="w-20 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
+              />
+              <span className="font-mono">USD</span>
+            </label>
+
+            <button
+              type="submit"
+              disabled={
+                updateRfqMutation.isPending ||
+                (minPowerInput.trim().replace(',', '.') === rfq.minPowerKwCop &&
+                  fxInput.trim().replace(',', '.') === rfq.fxEurToUsd)
+              }
+              className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {updateRfqMutation.isPending ? t('app.applyingParams') : t('app.applyParams')}
+            </button>
+
+            {updateRfqMutation.isError && (
+              <span className="text-xs font-medium text-red-600">
+                {updateRfqMutation.error.message}
               </span>
-            </div>
-            <div>
-              <span className="font-semibold text-slate-900">{t('app.fxLabel')}:</span>{' '}
-              <span className="font-mono">1 EUR = {rfq.fxEurToUsd} USD</span>
-            </div>
-          </div>
+            )}
+          </form>
         </div>
       </header>
 

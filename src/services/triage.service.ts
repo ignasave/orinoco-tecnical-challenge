@@ -11,6 +11,7 @@ import type {
   RfqConfig,
   SupplierDraft,
   UpdateDraftInput,
+  UpdateRfqInput,
 } from '../contracts/index.js';
 import type { AppDb } from '../db/client.js';
 import {
@@ -24,6 +25,7 @@ import { DEFAULT_RFQ_ID, seedOrinocoDatabase } from '../db/seed-data.js';
 import { evaluateQuotes, type ComparisonEvaluation } from '../domain/comparison.js';
 import { buildSupplierDrafts } from '../domain/drafts.js';
 import { computeContentHash } from '../domain/duplicates.js';
+import { parseDecimal } from '../domain/money.js';
 import { buildComparisonReport, type ComparisonReport } from '../domain/report.js';
 import type { QuoteExtractor } from '../llm/extractor.js';
 import { AppError } from './errors.js';
@@ -350,6 +352,29 @@ export class TriageService {
     const evaluation = evaluateQuotes(rfq, documents);
     const decisionList = await this.loadDecisions(rfq.id);
     return buildComparisonReport(evaluation, decisionList, locale);
+  }
+
+  async updateRfqConfig(input: UpdateRfqInput): Promise<WorkspacePayload> {
+    const minPower = parseDecimal(input.minPowerKwCop);
+    const fxRate = parseDecimal(input.fxEurToUsd);
+    if (!minPower.gt(0) || !fxRate.gt(0)) {
+      throw new AppError(
+        'VALIDATION_ERROR',
+        'El mínimo de potencia y el tipo de cambio deben ser mayores a 0.',
+        400,
+      );
+    }
+
+    await this.db
+      .update(rfqRequests)
+      .set({
+        minPowerKwCop: input.minPowerKwCop,
+        fxEurToUsd: input.fxEurToUsd,
+        fxNote: `Cambio configurable (1 EUR = ${input.fxEurToUsd} USD)`,
+      })
+      .where(eq(rfqRequests.id, DEFAULT_RFQ_ID));
+
+    return this.getWorkspace();
   }
 
   async resetWorkspace(): Promise<WorkspacePayload> {

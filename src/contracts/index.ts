@@ -154,6 +154,12 @@ export const UpdateDraftInputSchema = z.object({
 });
 export type UpdateDraftInput = z.infer<typeof UpdateDraftInputSchema>;
 
+export const UpdateRfqInputSchema = z.object({
+  minPowerKwCop: DecimalStringSchema,
+  fxEurToUsd: DecimalStringSchema,
+});
+export type UpdateRfqInput = z.infer<typeof UpdateRfqInputSchema>;
+
 export const DecisionRecordSchema = z.object({
   id: z.string(),
   rfqId: z.string(),

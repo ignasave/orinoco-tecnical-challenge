@@ -4,6 +4,8 @@ export const en = {
     subtitle: 'Technical Quote Triage & Comparison',
     requirementLabel: 'Minimum requirement',
     fxLabel: 'Fictional FX rate',
+    applyParams: 'Apply',
+    applyingParams: 'Applying...',
     aiModeLive: 'OpenAI active',
     aiModeOffline: 'Replay mode (no API key)',
     addQuote: 'Add quote',
@@ -59,8 +61,8 @@ export const en = {
     deltaDays: '+{{count}} d',
   },
   reasons: {
-    POWER_MEETS_COP_REQUIREMENT: 'Meets >= 1,200 kW COP',
-    POWER_BELOW_COP_REQUIREMENT: 'Power below 1,200 kW COP',
+    POWER_MEETS_COP_REQUIREMENT: 'Meets >= {{minPower}} kW COP',
+    POWER_BELOW_COP_REQUIREMENT: 'Power below {{minPower}} kW COP',
     POWER_UNIT_OR_RATING_NOT_COMPARABLE:
       'Not comparable: kVA PRP does not equal kW COP (missing cos phi & ISO 8528 derating)',
     MISSING_POWER_SPEC: 'Missing power specification',
@@ -70,7 +72,7 @@ export const en = {
     UNVERIFIED_SOURCE_QUOTE: 'Unverified source citation',
     EXACT_DUPLICATE_SHA256: 'Exact duplicate (identical SHA-256)',
     STRUCTURAL_DUPLICATE: 'Structural duplicate (identical parameters)',
-    FX_CONVERTED_EUR_TO_USD: 'Converted EUR → USD (1.10)',
+    FX_CONVERTED_EUR_TO_USD: 'Converted EUR → USD ({{fxRate}})',
   },
   inspector: {
     title: 'Source evidence',

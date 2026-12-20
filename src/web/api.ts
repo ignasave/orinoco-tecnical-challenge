@@ -7,6 +7,7 @@ import type {
   QuoteDocument,
   SupplierDraft,
   UpdateDraftInput,
+  UpdateRfqInput,
 } from '../contracts/index.js';
 import type { ComparisonEvaluation } from '../domain/comparison.js';
 import type { ComparisonReport } from '../domain/report.js';
@@ -59,6 +60,11 @@ export const api = {
     }),
   updateDraft: (id: string, input: UpdateDraftInput) =>
     request<{ draft: SupplierDraft }>(`/api/drafts/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(input),
+    }),
+  updateRfq: (input: UpdateRfqInput) =>
+    request<WorkspaceResponse>('/api/rfq', {
       method: 'PATCH',
       body: JSON.stringify(input),
     }),

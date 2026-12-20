@@ -6,6 +6,7 @@ import {
   CreateQuoteInputSchema,
   LocaleSchema,
   UpdateDraftInputSchema,
+  UpdateRfqInputSchema,
 } from '../contracts/index.js';
 import { AppError } from '../services/errors.js';
 import type { TriageService } from '../services/triage.service.js';
@@ -75,6 +76,11 @@ export function buildServer(service: TriageService): FastifyInstance {
     const query = request.query as { locale?: string };
     const locale = LocaleSchema.safeParse(query.locale).data ?? 'es';
     return service.getReport(locale);
+  });
+
+  app.patch('/api/rfq', async (request) => {
+    const input = UpdateRfqInputSchema.parse(request.body);
+    return service.updateRfqConfig(input);
   });
 
   app.post('/api/reset', async () => {

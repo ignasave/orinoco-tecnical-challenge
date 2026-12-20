@@ -177,14 +177,18 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
                 <span
                   key={code}
                   className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
-                    code === 'POWER_UNIT_OR_RATING_NOT_COMPARABLE'
+                    code === 'POWER_UNIT_OR_RATING_NOT_COMPARABLE' ||
+                    code === 'POWER_BELOW_COP_REQUIREMENT'
                       ? 'bg-red-100 text-red-800'
                       : code.startsWith('MISSING_') || code === 'UNVERIFIED_SOURCE_QUOTE'
                         ? 'bg-amber-100 text-amber-900'
                         : 'bg-slate-100 text-slate-700'
                   }`}
                 >
-                  {t(`reasons.${code}`)}
+                  {t(`reasons.${code}`, {
+                    minPower: formatCanonicalNumber(evaluation.rfq.minPowerKwCop, locale),
+                    fxRate: evaluation.rfq.fxEurToUsd,
+                  })}
                 </span>
               ))}
           </div>

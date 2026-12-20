@@ -133,6 +133,27 @@ describe('Orinoco API + SQLite integration', () => {
     expect(res.json<{ error: { code: string } }>().error.code).toBe('LLM_UNAVAILABLE');
   });
 
+  it('recalculates power compliance and FX totals when RFQ parameters are updated via PATCH /api/rfq', async () => {
+    const res = await app.inject({
+      method: 'PATCH',
+      url: '/api/rfq',
+      payload: {
+        minPowerKwCop: '1250',
+        fxEurToUsd: '1.05',
+      },
+    });
+    expect(res.statusCode).toBe(200);
+
+    const payload = res.json<WorkspacePayload>();
+    // C (1250 kW COP, EUR 170000 * 1.05 = USD 178500.00) now meets >= 1250 and ranks #1;
+    // A (1200 kW COP) drops below minimum!
+    expect(payload.evaluation.comparable.map((q) => q.document.code)).toEqual(['C', 'A']);
+    expect(payload.evaluation.comparable[0]?.normalizedPriceUsd).toBe('178500.00');
+    expect(payload.evaluation.comparable[0]?.power.meetsRequirement).toBe(true);
+    expect(payload.evaluation.comparable[1]?.power.meetsRequirement).toBe(false);
+    expect(payload.evaluation.comparable[1]?.power.reasonCode).toBe('POWER_BELOW_COP_REQUIREMENT');
+  });
+
   it('persists decisions and draft edits across fresh DB connections and includes them in the report', async () => {
     const decRes = await app.inject({
       method: 'POST',
