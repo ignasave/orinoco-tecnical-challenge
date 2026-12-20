@@ -33,6 +33,19 @@ pnpm dev            # levanta API (http://127.0.0.1:3001) y UI (http://localhost
 
 ## Demo breve (recorrido de 2 minutos)
 
+### Videos por caso de uso
+
+| Caso de uso                              | Video                                                                                   | Qué demuestra                                                                                                                                                             |
+| :--------------------------------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1. Matriz en 3 bandas y citas fuente** | [01-matriz-y-evidencia-fuente.mp4](docs/demos/01-matriz-y-evidencia-fuente.mp4)         | Separación en Comparables (`A`, `C`), No comparables (`B` — `kVA PRP ≠ kW COP`) y Duplicados (`A2`), e inspección de citas textuales resaltadas en el documento original. |
+| **2. Parámetros editables del RFQ**      | [02-parametros-editables-rfq.mp4](docs/demos/02-parametros-editables-rfq.mp4)           | Edición en vivo del mínimo (`1250 kW COP`) y tipo de cambio (`1 EUR = 1,05 USD`) recalculando cumplimiento y montos USD con `BigNumber`.                                  |
+| **3. Ingesta dinámica con OpenAI**       | [03-agregar-cotizacion-ia.mp4](docs/demos/03-agregar-cotizacion-ia.mp4)                 | Alta de una cotización nueva (Proveedor D: `1.300 kW COP`, `EUR 165.000`), extracción en vivo con OpenAI, verificación verbatim de citas y recálculo instantáneo.         |
+| **4. Decisiones, borradores y reporte**  | [04-decisiones-borradores-reporte.mp4](docs/demos/04-decisiones-borradores-reporte.mp4) | Registro de decisión con persistencia tras recarga en SQLite, borradores de consulta (`BORRADOR · SIN ENVÍO`) para B y C, y reporte auditable Markdown/JSON.              |
+
+> Para regenerar los 4 videos localmente: `pnpm demos:record` (requiere `ffmpeg` y `OPENAI_API_KEY` en `.env`).
+
+### Paso a paso manual
+
 1. Abrir `http://localhost:5173`: la **Matriz comparativa** muestra inmediatamente las 3 bandas separadas (**Comparables en kW COP**: A y C; **No comparables sin aclaración**: B; **Duplicados excluidos**: A2).
 2. Hacer clic en cualquier celda (por ej., `USD 187.000,00` en C o `1.500 kVA PRP` en B): se abre el **Inspector de fuente** con el documento original y la **cita textual verificada** resaltada con su rango de líneas y hash SHA-256.
 3. Probar **Agregar cotización** → clic en **Cargar ejemplo (Proveedor D)** → **Extraer y evaluar**: se extrae la nueva cotización, se valida cada cita y la matriz se recalcula instantáneamente sin tocar decisiones previas. Si se vuelve a cargar el texto de A, el duplicado exacto se detecta por SHA-256 con **0 llamadas al LLM**.
