@@ -1,0 +1,20 @@
+COTIZACION COMERCIAL — REFERENCIA GAMMA-EU-2026-088
+Proveedor: Gamma EuroGen GmbH (Ficticio)
+Para: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP
+Fecha: 16/12/2026
+
+1. Equipo ofertado:
+   Grupo electrógeno industrial GEG-1250C
+   Potencia nominal: 1.250 kW COP (Continuous Operating Power ISO 8528-1)
+
+2. Precio comercial:
+   Precio total: EUR 170.000
+
+3. Plazo de entrega:
+   Entrega: 35 días corridos (despacho desde planta europea).
+
+4. Garantía:
+   Garantía: no indicada en esta cotización preliminar.
+
+Atentamente,
+Export Sales — Gamma EuroGen GmbH

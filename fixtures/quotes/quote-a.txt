@@ -1,0 +1,21 @@
+COTIZACION COMERCIAL — REFERENCIA ALFA-GEN-2026-001
+Proveedor: Alfa Generación Industrial S.A. (Ficticio)
+Para: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP
+Fecha: 15/12/2026
+
+1. Equipo ofertado:
+   Grupo electrógeno diésel industrial serie AG-1200C
+   Potencia nominal: 1.200 kW COP (Operación Continua ISO 8528-1)
+
+2. Precio comercial:
+   Precio total CIP planta: USD 185.000
+   Condiciones de pago: 30% anticipo, 70% contra entrega.
+
+3. Plazo de entrega:
+   Entrega estimada: 21 días corridos desde orden de compra.
+
+4. Garantía:
+   Garantía de fábrica: 12 meses o 2.000 horas de operación, lo que ocurra primero.
+
+Atentamente,
+Equipo Comercial — Alfa Generación Industrial S.A.

@@ -1,0 +1,85 @@
+# Orinoco Energy Solutions — Evaluación Técnica de Cotizaciones
+
+Prototipo funcional para la extracción con trazabilidad a fuente, detección de duplicados y faltantes, comparación técnica **sin asumir equivalencias de potencia (ISO 8528-1)**, registro auditable de decisiones, generación de reporte y borradores de consulta al proveedor (**sin envío automático**).
+
+## Escenario cargado por defecto (`fixtures/quotes/`)
+
+Solicitud: **Generador de al menos 1.200 kW COP** · Tipo de cambio ficticio: **1 EUR = 1,10 USD**.
+
+| Código | Potencia declarada | Precio original | USD eq. (BigNumber) | Entrega   | Garantía      | Resultado en el sistema                                                                                |
+| :----- | :----------------- | :-------------- | :------------------ | :-------- | :------------ | :----------------------------------------------------------------------------------------------------- |
+| **A**  | `1.200 kW COP`     | `USD 185.000`   | `USD 185.000,00`    | `21 días` | `12 meses`    | **Comparable y completa** (menor precio comparable)                                                    |
+| **C**  | `1.250 kW COP`     | `EUR 170.000`   | `USD 187.000,00`    | `35 días` | _No indicada_ | **Comparable en potencia, incompleta** (`+USD 2.000,00` y `+14 días` vs A; borrador generado)          |
+| **B**  | `1.500 kVA PRP`    | `USD 160.000`   | `USD 160.000,00`    | `14 días` | _No indicada_ | **No comparable / Bloqueada** (`kVA PRP ≠ kW COP` sin `cos φ` ni derating ISO 8528; borrador generado) |
+| **A2** | `1.200 kW COP`     | `USD 185.000`   | `USD 185.000,00`    | `21 días` | `12 meses`    | **Duplicado exacto de A** (`SHA-256` idéntico; excluido del ranking y preservado para auditoría)       |
+
+---
+
+## Instrucciones de ejecución
+
+Requisitos: **Node.js >= 24** y **pnpm >= 10**. No requiere Docker ni base de datos externa (usa SQLite local en `data/orinoco.db`).
+
+```bash
+pnpm install
+pnpm db:seed        # crea data/orinoco.db y carga A, B, C, A2 + borradores iniciales
+pnpm dev            # levanta API (http://127.0.0.1:3001) y UI (http://localhost:5173)
+```
+
+- **Sin credenciales**: la aplicación funciona 100% offline con costo `$0` usando extracción determinista/replay.
+- **Modo IA opcional**: copiar `.env.example` a `.env` y configurar `OPENAI_API_KEY` (modelo por defecto: `gpt-5.4-mini`) para extraer nuevas cotizaciones pegadas o subidas con OpenAI. Si la llamada falla o la clave falta, degrada automáticamente al extractor determinista.
+- **Reiniciar estado**: usar el botón **Reiniciar demo** en la UI o ejecutar `pnpm db:reset`.
+
+---
+
+## Demo breve (recorrido de 2 minutos)
+
+1. Abrir `http://localhost:5173`: la **Matriz comparativa** muestra inmediatamente las 3 bandas separadas (**Comparables en kW COP**: A y C; **No comparables sin aclaración**: B; **Duplicados excluidos**: A2).
+2. Hacer clic en cualquier celda (por ej., `USD 187.000,00` en C o `1.500 kVA PRP` en B): se abre el **Inspector de fuente** con el documento original y la **cita textual verificada** resaltada con su rango de líneas y hash SHA-256.
+3. Probar **Agregar cotización** → clic en **Cargar ejemplo (Proveedor D)** → **Extraer y evaluar**: se extrae la nueva cotización, se valida cada cita y la matriz se recalcula instantáneamente sin tocar decisiones previas. Si se vuelve a cargar el texto de A, el duplicado exacto se detecta por SHA-256 con **0 llamadas al LLM**.
+4. Ir a **Registro de decisiones**, registrar una decisión (por ej., solicitar aclaración a B o preseleccionar A) y recargar la página: la decisión persiste en SQLite con su instantánea de estado.
+5. Ir a **Borradores al proveedor** (editar y copiar borradores para B y C — banner fijo _"Solo borrador · sin envío"_) y a **Reporte auditable** (copiar o descargar `.md` / `.json`). También podés generar ejemplos en disco con `pnpm demo` (escribe `examples/report.md` y `examples/drafts.md`).
+
+---
+
+## Arquitectura
+
+- **Un solo paquete TypeScript**: React 19 + Vite + Tailwind CSS + `i18next` (`es`/`en`) en `src/web`, Fastify 5 en `src/server`, Drizzle + SQLite (`@libsql/client`) en `src/db`, contratos Zod compartidos en `src/contracts`, adaptador OpenAI opcional en `src/llm`.
+- **Dominio puro (`src/domain`)**: cero imports de React, Fastify, Drizzle, libSQL u OpenAI (enforced por ESLint `no-restricted-imports`).
+- **Aritmética decimal precisa (`src/domain/money.ts`)**: `BigNumber.clone` aislado (`DECIMAL_PLACES: 6`, `ROUND_HALF_UP`, `RANGE: [-15, 15]`) y strings decimales canónicos en DB/API para eliminar errores de coma flotante.
+
+Más detalle en [docs/decisions.md](docs/decisions.md) y [docs/assumptions.md](docs/assumptions.md).
+
+---
+
+## Decisiones sobre seguridad, errores y costos
+
+### Seguridad
+
+- **Sin credenciales ni datos reales**: `.env` está en `.gitignore`; `.env.example` no contiene secretos; las 4 cotizaciones son ficticias.
+- **Prevención de fuga de secretos en logs**: `src/llm/redact.ts` redacta `OPENAI_API_KEY` y tokens `Bearer` antes de registrar errores. Verificado por prueba automatizada ([tests/tooling/no-secrets-in-logs.test.ts](tests/tooling/no-secrets-in-logs.test.ts)).
+- **Mitigación de prompt injection y alucinaciones**: el texto de la cotización se encapsula como dato no confiable (`<quote>...</quote>`), la salida exige JSON validado con Zod y **ningún campo se marca `verified` si su `sourceQuote` no aparece verbatim en el documento original**.
+- **Superficie de envío nula**: los borradores tienen `status: 'draft'` como invariante de esquema; no existe ningún cliente SMTP ni API de envío de correos.
+- **Límites de entrada**: tamaño máximo de texto (`20.000` caracteres), regex estricta para decimales y rango de exponente acotado en `BigNumber` contra payloads DoS (`1e99999999`).
+
+### Manejo de errores
+
+- **Taxonomía cerrada**: todas las respuestas de error usan `{ error: { code, message, details? } }` con códigos estables (`VALIDATION_ERROR`, `NOT_FOUND`, `LLM_UNAVAILABLE`, `INTERNAL_ERROR`).
+- **Degradación elegante**: si `OPENAI_API_KEY` falta, vence o devuelve timeout/401/429, el extractor degrada al parser determinista y registra una advertencia sanitizada sin interrumpir el flujo.
+- **Atomicidad**: la ingesta de documento + campos extraídos + borrador inicial se ejecuta dentro de una única transacción SQLite.
+
+### Costos
+
+- **Modo por defecto (offline / determinista)**: **$0,00**.
+- **Modo IA opcional (`gpt-5.4-mini`)**: ~1.500 tokens por cotización nueva (`< USD 0,001` por cotización).
+- **Caché anti-duplicados por SHA-256**: antes de invocar al modelo se calcula el hash del texto; los duplicados exactos (como **A2**) se resuelven con **0 tokens**. Además, el LLM nunca se vuelve a invocar para recalcular comparaciones, FX ni reportes.
+
+---
+
+## Verificación y pruebas
+
+| Comando                 | Qué verifica                                                                                                                                                                                                                                             |
+| :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm verify`           | ESLint (`--max-warnings=0`, incluidas fronteras de `src/domain` y `src/web`), Prettier, `tsc --noEmit` y tests unitarios/seguridad (BigNumber, ISO 8528, duplicados exactos y estructurales, citas verbatim, borradores, reportes, no fuga de secretos). |
+| `pnpm test:integration` | API Fastify real contra SQLite de prueba: seed A/B/C/A2, ingesta dinámica D, cortocircuito de duplicado con 0 llamadas al extractor, persistencia de decisiones/borradores tras reiniciar conexión DB.                                                   |
+| `pnpm build`            | Compilación de producción del frontend con Vite.                                                                                                                                                                                                         |
+| `pnpm demo`             | Ejecuta un recorrido completo y exporta `examples/report.md` y `examples/drafts.md`.                                                                                                                                                                     |

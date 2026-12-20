@@ -1,0 +1,20 @@
+COTIZACION COMERCIAL — REFERENCIA BETA-PWR-2026-014
+Proveedor: Beta Power Systems Corp. (Ficticio)
+Para: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP
+Fecha: 15/12/2026
+
+1. Equipo ofertado:
+   Generador industrial modelo BP-1500P
+   Potencia nominal: 1.500 kVA PRP (Prime Rated Power)
+
+2. Precio comercial:
+   Precio total: USD 160.000
+
+3. Plazo de entrega:
+   Entrega en planta: 14 días corridos.
+
+4. Notas adicionales:
+   Equipo disponible en stock regional para despacho inmediato.
+
+Saludos cordiales,
+Ventas Técnicas — Beta Power Systems Corp.
