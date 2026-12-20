@@ -14,5 +14,13 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'tests/tooling/**/*.test.ts'],
     exclude: ['**/*.integration.test.ts', 'node_modules/**'],
     environment: 'node',
+    coverage: {
+      provider: 'v8',
+      include: ['src/domain/**/*.ts'],
+      exclude: ['src/**/*.test.ts'],
+      thresholds: {
+        lines: 80,
+      },
+    },
   },
 });

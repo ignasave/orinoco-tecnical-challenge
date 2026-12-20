@@ -3,7 +3,7 @@
 - **Requisito mínimo:** >= 1200 kW COP (ISO 8528-1)
 - **Tipo de cambio ficticio:** 1 EUR = 1.10 USD (Cambio ficticio fijo (1 EUR = 1,10 USD))
 - **Cotizaciones analizadas:** 4 (2 comparables en kW COP, 1 requieren aclaración técnica, 1 duplicados excluidos)
-- **Generado / Generated:** 2026-12-20T02:12:35.860Z
+- **Generado / Generated:** 2026-12-20T03:24:06.303Z
 
 ## 1. Cotizaciones comparables en kW COP
 
@@ -22,6 +22,6 @@
 
 ## 4. Registro de decisiones
 
-- **2026-12-20T02:12:35.859Z** · [A] · `shortlist` (Ingeniería de Procura): Única oferta completa y comparable en kW COP (USD 185.000, 21 días, 12 meses de garantía) mientras se esperan aclaraciones de B y C.
-- **2026-12-20T02:12:35.858Z** · [B] · `request_clarification` (Ingeniería de Procura): Oferta en 1.500 kVA PRP no es comparable con 1.200 kW COP sin confirmar cos φ y derating ISO 8528-1; además falta garantía.
-- **2026-12-20T02:12:35.857Z** · [A2] · `exclude_duplicate` (Ingeniería de Procura): Duplicado exacto de A verificado por hash SHA-256 idéntico.
+- **2026-12-20T03:24:06.301Z** · [A] · `shortlist` (Ingeniería de Procura): Única oferta completa y comparable en kW COP (USD 185.000, 21 días, 12 meses de garantía) mientras se esperan aclaraciones de B y C.
+- **2026-12-20T03:24:06.300Z** · [B] · `request_clarification` (Ingeniería de Procura): Oferta en 1.500 kVA PRP no es comparable con 1.200 kW COP sin confirmar cos φ y derating ISO 8528-1; además falta garantía.
+- **2026-12-20T03:24:06.299Z** · [A2] · `exclude_duplicate` (Ingeniería de Procura): Duplicado exacto de A verificado por hash SHA-256 idéntico.

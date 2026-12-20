@@ -154,6 +154,55 @@ describe('Orinoco API + SQLite integration', () => {
     expect(payload.evaluation.comparable[1]?.power.reasonCode).toBe('POWER_BELOW_COP_REQUIREMENT');
   });
 
+  it('rolls back quote ingestion atomically if writing extracted fields fails mid-transaction', async () => {
+    const failingExtractor: QuoteExtractor = {
+      isLiveEnabled: () => true,
+      extract: async () => ({
+        // Duplicate fieldKey violates UNIQUE(document_id, field_key) mid-transaction
+        fields: [
+          {
+            fieldKey: 'power_value',
+            value: '1300',
+            status: 'verified',
+            sourceQuote: '1.300',
+            lineStart: 1,
+            lineEnd: 1,
+            extractorMode: 'openai',
+          },
+          {
+            fieldKey: 'power_value',
+            value: '1300',
+            status: 'verified',
+            sourceQuote: '1.300',
+            lineStart: 1,
+            lineEnd: 1,
+            extractorMode: 'openai',
+          },
+        ],
+        mode: 'openai',
+      }),
+    };
+
+    const txApp = buildServer(new TriageService(conn.db, failingExtractor));
+    const res = await txApp.inject({
+      method: 'POST',
+      url: '/api/quotes',
+      payload: {
+        code: 'Z',
+        supplierName: 'Rollback Test Corp.',
+        rawText: 'Generador 1.300 kW COP, USD 180.000, entrega 20 días, garantía 12 meses.',
+      },
+    });
+    expect(res.statusCode).toBe(500);
+
+    // Ensure no orphan quote_document Z was persisted
+    const ws = (
+      await app.inject({ method: 'GET', url: '/api/workspace' })
+    ).json<WorkspacePayload>();
+    expect(ws.evaluation.all.some((q) => q.document.code === 'Z')).toBe(false);
+    expect(ws.evaluation.summary.totalQuotes).toBe(4);
+  });
+
   it('persists decisions and draft edits across fresh DB connections and includes them in the report', async () => {
     const decRes = await app.inject({
       method: 'POST',

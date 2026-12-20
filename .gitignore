@@ -8,4 +8,5 @@ data/*.db-shm
 .env
 .env.local
 .env.*.local
+*.local.md
 .DS_Store

@@ -1,0 +1,943 @@
+{
+  "rfq": {
+    "id": "rfq-orinoco-1200kw-cop",
+    "title": "Generador industrial >= 1.200 kW COP",
+    "minPowerKwCop": "1200",
+    "fxEurToUsd": "1.10",
+    "fxNote": "Cambio ficticio fijo (1 EUR = 1,10 USD)"
+  },
+  "evaluation": {
+    "rfq": {
+      "id": "rfq-orinoco-1200kw-cop",
+      "title": "Generador industrial >= 1.200 kW COP",
+      "minPowerKwCop": "1200",
+      "fxEurToUsd": "1.10",
+      "fxNote": "Cambio ficticio fijo (1 EUR = 1,10 USD)"
+    },
+    "comparable": [
+      {
+        "document": {
+          "id": "quote-a",
+          "code": "A",
+          "supplierName": "Alfa Generación Industrial S.A.",
+          "filename": "quote-a.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA ALFA-GEN-2026-001\nProveedor: Alfa Generación Industrial S.A. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno diésel industrial serie AG-1200C\n   Potencia nominal: 1.200 kW COP (Operación Continua ISO 8528-1)\n\n2. Precio comercial:\n   Precio total CIP planta: USD 185.000\n   Condiciones de pago: 30% anticipo, 70% contra entrega.\n\n3. Plazo de entrega:\n   Entrega estimada: 21 días corridos desde orden de compra.\n\n4. Garantía:\n   Garantía de fábrica: 12 meses o 2.000 horas de operación, lo que ocurra primero.\n\nAtentamente,\nEquipo Comercial — Alfa Generación Industrial S.A.\n",
+          "sha256": "8755a572f4901cb50f42a5fb1f8ebb83580fd4db2fd0188bc05b123f331a50b3",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-15T10:00:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1200",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "185000",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "21",
+              "status": "verified",
+              "sourceQuote": "21 días corridos",
+              "lineStart": 15,
+              "lineEnd": 15,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": "12",
+              "status": "verified",
+              "sourceQuote": "Garantía de fábrica: 12 meses",
+              "lineStart": 18,
+              "lineEnd": 18,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "comparable",
+        "duplicate": null,
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1200",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "185000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "185000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": "0.00",
+        "deliveryDays": 21,
+        "deliveryDeltaVsFastestComparableDays": 0,
+        "warrantyMonths": 12,
+        "reasonCodes": [
+          "POWER_MEETS_COP_REQUIREMENT"
+        ],
+        "isCompleteForAward": true
+      },
+      {
+        "document": {
+          "id": "quote-c",
+          "code": "C",
+          "supplierName": "Gamma EuroGen GmbH",
+          "filename": "quote-c.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA GAMMA-EU-2026-088\nProveedor: Gamma EuroGen GmbH (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 16/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno industrial GEG-1250C\n   Potencia nominal: 1.250 kW COP (Continuous Operating Power ISO 8528-1)\n\n2. Precio comercial:\n   Precio total: EUR 170.000\n\n3. Plazo de entrega:\n   Entrega: 35 días corridos (despacho desde planta europea).\n\n4. Garantía:\n   Garantía: no indicada en esta cotización preliminar.\n\nAtentamente,\nExport Sales — Gamma EuroGen GmbH\n",
+          "sha256": "8253890518cf3c94ec4fb66f8b02a3ddb909230c56a14df671b455b1ce5cf9a0",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-16T09:15:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1250",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "170000",
+              "status": "verified",
+              "sourceQuote": "EUR 170.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "EUR",
+              "status": "verified",
+              "sourceQuote": "EUR 170.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "35",
+              "status": "verified",
+              "sourceQuote": "35 días corridos",
+              "lineStart": 14,
+              "lineEnd": 14,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": null,
+              "status": "missing",
+              "sourceQuote": "Garantía: no indicada en esta cotización preliminar.",
+              "lineStart": 17,
+              "lineEnd": 17,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "comparable",
+        "duplicate": null,
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1250",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [
+          "MISSING_WARRANTY"
+        ],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "170000",
+        "originalCurrency": "EUR",
+        "normalizedPriceUsd": "187000.00",
+        "fxApplied": true,
+        "fxRateUsed": "1.10",
+        "priceDeltaVsBestComparableUsd": "2000.00",
+        "deliveryDays": 35,
+        "deliveryDeltaVsFastestComparableDays": 14,
+        "warrantyMonths": null,
+        "reasonCodes": [
+          "POWER_MEETS_COP_REQUIREMENT",
+          "MISSING_WARRANTY",
+          "FX_CONVERTED_EUR_TO_USD"
+        ],
+        "isCompleteForAward": false
+      }
+    ],
+    "needsClarification": [
+      {
+        "document": {
+          "id": "quote-b",
+          "code": "B",
+          "supplierName": "Beta Power Systems Corp.",
+          "filename": "quote-b.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA BETA-PWR-2026-014\nProveedor: Beta Power Systems Corp. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Generador industrial modelo BP-1500P\n   Potencia nominal: 1.500 kVA PRP (Prime Rated Power)\n\n2. Precio comercial:\n   Precio total: USD 160.000\n\n3. Plazo de entrega:\n   Entrega en planta: 14 días corridos.\n\n4. Notas adicionales:\n   Equipo disponible en stock regional para despacho inmediato.\n\nSaludos cordiales,\nVentas Técnicas — Beta Power Systems Corp.\n",
+          "sha256": "0932bc24aab24017d6b8325a6684e0662446f2435b688c4b4b70f51aa48a06cf",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-15T11:30:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1500",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kVA",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "PRP",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "160000",
+              "status": "verified",
+              "sourceQuote": "USD 160.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 160.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "14",
+              "status": "verified",
+              "sourceQuote": "14 días corridos",
+              "lineStart": 14,
+              "lineEnd": 14,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": null,
+              "status": "missing",
+              "sourceQuote": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "needs_clarification",
+        "duplicate": null,
+        "power": {
+          "comparable": false,
+          "meetsRequirement": false,
+          "declaredValue": "1500",
+          "declaredUnit": "kVA",
+          "declaredRating": "PRP",
+          "reasonCode": "POWER_UNIT_OR_RATING_NOT_COMPARABLE"
+        },
+        "missingReasonCodes": [
+          "MISSING_WARRANTY"
+        ],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "160000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "160000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": null,
+        "deliveryDays": 14,
+        "deliveryDeltaVsFastestComparableDays": null,
+        "warrantyMonths": null,
+        "reasonCodes": [
+          "POWER_UNIT_OR_RATING_NOT_COMPARABLE",
+          "MISSING_WARRANTY"
+        ],
+        "isCompleteForAward": false
+      }
+    ],
+    "duplicates": [
+      {
+        "document": {
+          "id": "quote-a2",
+          "code": "A2",
+          "supplierName": "Alfa Generación Industrial S.A.",
+          "filename": "quote-a2.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA ALFA-GEN-2026-001\nProveedor: Alfa Generación Industrial S.A. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno diésel industrial serie AG-1200C\n   Potencia nominal: 1.200 kW COP (Operación Continua ISO 8528-1)\n\n2. Precio comercial:\n   Precio total CIP planta: USD 185.000\n   Condiciones de pago: 30% anticipo, 70% contra entrega.\n\n3. Plazo de entrega:\n   Entrega estimada: 21 días corridos desde orden de compra.\n\n4. Garantía:\n   Garantía de fábrica: 12 meses o 2.000 horas de operación, lo que ocurra primero.\n\nAtentamente,\nEquipo Comercial — Alfa Generación Industrial S.A.\n",
+          "sha256": "8755a572f4901cb50f42a5fb1f8ebb83580fd4db2fd0188bc05b123f331a50b3",
+          "extractorMode": "duplicate_skipped",
+          "createdAt": "2026-12-16T14:45:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1200",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "185000",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "21",
+              "status": "verified",
+              "sourceQuote": "21 días corridos",
+              "lineStart": 15,
+              "lineEnd": 15,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": "12",
+              "status": "verified",
+              "sourceQuote": "Garantía de fábrica: 12 meses",
+              "lineStart": 18,
+              "lineEnd": 18,
+              "extractorMode": "duplicate_skipped"
+            }
+          ]
+        },
+        "band": "duplicate",
+        "duplicate": {
+          "duplicateOfId": "quote-a",
+          "duplicateOfCode": "A",
+          "reasonCode": "EXACT_DUPLICATE_SHA256"
+        },
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1200",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "185000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "185000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": null,
+        "deliveryDays": 21,
+        "deliveryDeltaVsFastestComparableDays": null,
+        "warrantyMonths": 12,
+        "reasonCodes": [
+          "EXACT_DUPLICATE_SHA256",
+          "POWER_MEETS_COP_REQUIREMENT"
+        ],
+        "isCompleteForAward": false
+      }
+    ],
+    "all": [
+      {
+        "document": {
+          "id": "quote-a",
+          "code": "A",
+          "supplierName": "Alfa Generación Industrial S.A.",
+          "filename": "quote-a.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA ALFA-GEN-2026-001\nProveedor: Alfa Generación Industrial S.A. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno diésel industrial serie AG-1200C\n   Potencia nominal: 1.200 kW COP (Operación Continua ISO 8528-1)\n\n2. Precio comercial:\n   Precio total CIP planta: USD 185.000\n   Condiciones de pago: 30% anticipo, 70% contra entrega.\n\n3. Plazo de entrega:\n   Entrega estimada: 21 días corridos desde orden de compra.\n\n4. Garantía:\n   Garantía de fábrica: 12 meses o 2.000 horas de operación, lo que ocurra primero.\n\nAtentamente,\nEquipo Comercial — Alfa Generación Industrial S.A.\n",
+          "sha256": "8755a572f4901cb50f42a5fb1f8ebb83580fd4db2fd0188bc05b123f331a50b3",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-15T10:00:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1200",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "185000",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "21",
+              "status": "verified",
+              "sourceQuote": "21 días corridos",
+              "lineStart": 15,
+              "lineEnd": 15,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": "12",
+              "status": "verified",
+              "sourceQuote": "Garantía de fábrica: 12 meses",
+              "lineStart": 18,
+              "lineEnd": 18,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "comparable",
+        "duplicate": null,
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1200",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "185000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "185000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": "0.00",
+        "deliveryDays": 21,
+        "deliveryDeltaVsFastestComparableDays": 0,
+        "warrantyMonths": 12,
+        "reasonCodes": [
+          "POWER_MEETS_COP_REQUIREMENT"
+        ],
+        "isCompleteForAward": true
+      },
+      {
+        "document": {
+          "id": "quote-c",
+          "code": "C",
+          "supplierName": "Gamma EuroGen GmbH",
+          "filename": "quote-c.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA GAMMA-EU-2026-088\nProveedor: Gamma EuroGen GmbH (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 16/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno industrial GEG-1250C\n   Potencia nominal: 1.250 kW COP (Continuous Operating Power ISO 8528-1)\n\n2. Precio comercial:\n   Precio total: EUR 170.000\n\n3. Plazo de entrega:\n   Entrega: 35 días corridos (despacho desde planta europea).\n\n4. Garantía:\n   Garantía: no indicada en esta cotización preliminar.\n\nAtentamente,\nExport Sales — Gamma EuroGen GmbH\n",
+          "sha256": "8253890518cf3c94ec4fb66f8b02a3ddb909230c56a14df671b455b1ce5cf9a0",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-16T09:15:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1250",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.250 kW COP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "170000",
+              "status": "verified",
+              "sourceQuote": "EUR 170.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "EUR",
+              "status": "verified",
+              "sourceQuote": "EUR 170.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "35",
+              "status": "verified",
+              "sourceQuote": "35 días corridos",
+              "lineStart": 14,
+              "lineEnd": 14,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": null,
+              "status": "missing",
+              "sourceQuote": "Garantía: no indicada en esta cotización preliminar.",
+              "lineStart": 17,
+              "lineEnd": 17,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "comparable",
+        "duplicate": null,
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1250",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [
+          "MISSING_WARRANTY"
+        ],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "170000",
+        "originalCurrency": "EUR",
+        "normalizedPriceUsd": "187000.00",
+        "fxApplied": true,
+        "fxRateUsed": "1.10",
+        "priceDeltaVsBestComparableUsd": "2000.00",
+        "deliveryDays": 35,
+        "deliveryDeltaVsFastestComparableDays": 14,
+        "warrantyMonths": null,
+        "reasonCodes": [
+          "POWER_MEETS_COP_REQUIREMENT",
+          "MISSING_WARRANTY",
+          "FX_CONVERTED_EUR_TO_USD"
+        ],
+        "isCompleteForAward": false
+      },
+      {
+        "document": {
+          "id": "quote-b",
+          "code": "B",
+          "supplierName": "Beta Power Systems Corp.",
+          "filename": "quote-b.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA BETA-PWR-2026-014\nProveedor: Beta Power Systems Corp. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Generador industrial modelo BP-1500P\n   Potencia nominal: 1.500 kVA PRP (Prime Rated Power)\n\n2. Precio comercial:\n   Precio total: USD 160.000\n\n3. Plazo de entrega:\n   Entrega en planta: 14 días corridos.\n\n4. Notas adicionales:\n   Equipo disponible en stock regional para despacho inmediato.\n\nSaludos cordiales,\nVentas Técnicas — Beta Power Systems Corp.\n",
+          "sha256": "0932bc24aab24017d6b8325a6684e0662446f2435b688c4b4b70f51aa48a06cf",
+          "extractorMode": "replay",
+          "createdAt": "2026-12-15T11:30:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1500",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kVA",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "PRP",
+              "status": "verified",
+              "sourceQuote": "1.500 kVA PRP",
+              "lineStart": 8,
+              "lineEnd": 8,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "160000",
+              "status": "verified",
+              "sourceQuote": "USD 160.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 160.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "14",
+              "status": "verified",
+              "sourceQuote": "14 días corridos",
+              "lineStart": 14,
+              "lineEnd": 14,
+              "extractorMode": "replay"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": null,
+              "status": "missing",
+              "sourceQuote": null,
+              "lineStart": null,
+              "lineEnd": null,
+              "extractorMode": "replay"
+            }
+          ]
+        },
+        "band": "needs_clarification",
+        "duplicate": null,
+        "power": {
+          "comparable": false,
+          "meetsRequirement": false,
+          "declaredValue": "1500",
+          "declaredUnit": "kVA",
+          "declaredRating": "PRP",
+          "reasonCode": "POWER_UNIT_OR_RATING_NOT_COMPARABLE"
+        },
+        "missingReasonCodes": [
+          "MISSING_WARRANTY"
+        ],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "160000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "160000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": null,
+        "deliveryDays": 14,
+        "deliveryDeltaVsFastestComparableDays": null,
+        "warrantyMonths": null,
+        "reasonCodes": [
+          "POWER_UNIT_OR_RATING_NOT_COMPARABLE",
+          "MISSING_WARRANTY"
+        ],
+        "isCompleteForAward": false
+      },
+      {
+        "document": {
+          "id": "quote-a2",
+          "code": "A2",
+          "supplierName": "Alfa Generación Industrial S.A.",
+          "filename": "quote-a2.txt",
+          "rawText": "COTIZACION COMERCIAL — REFERENCIA ALFA-GEN-2026-001\nProveedor: Alfa Generación Industrial S.A. (Ficticio)\nPara: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP\nFecha: 15/12/2026\n\n1. Equipo ofertado:\n   Grupo electrógeno diésel industrial serie AG-1200C\n   Potencia nominal: 1.200 kW COP (Operación Continua ISO 8528-1)\n\n2. Precio comercial:\n   Precio total CIP planta: USD 185.000\n   Condiciones de pago: 30% anticipo, 70% contra entrega.\n\n3. Plazo de entrega:\n   Entrega estimada: 21 días corridos desde orden de compra.\n\n4. Garantía:\n   Garantía de fábrica: 12 meses o 2.000 horas de operación, lo que ocurra primero.\n\nAtentamente,\nEquipo Comercial — Alfa Generación Industrial S.A.\n",
+          "sha256": "8755a572f4901cb50f42a5fb1f8ebb83580fd4db2fd0188bc05b123f331a50b3",
+          "extractorMode": "duplicate_skipped",
+          "createdAt": "2026-12-16T14:45:00.000Z",
+          "fields": [
+            {
+              "fieldKey": "power_value",
+              "value": "1200",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "power_unit",
+              "value": "kW",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "power_rating",
+              "value": "COP",
+              "status": "verified",
+              "sourceQuote": "1.200 kW COP",
+              "lineStart": 3,
+              "lineEnd": 3,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "price_amount",
+              "value": "185000",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "price_currency",
+              "value": "USD",
+              "status": "verified",
+              "sourceQuote": "USD 185.000",
+              "lineStart": 11,
+              "lineEnd": 11,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "delivery_days",
+              "value": "21",
+              "status": "verified",
+              "sourceQuote": "21 días corridos",
+              "lineStart": 15,
+              "lineEnd": 15,
+              "extractorMode": "duplicate_skipped"
+            },
+            {
+              "fieldKey": "warranty_months",
+              "value": "12",
+              "status": "verified",
+              "sourceQuote": "Garantía de fábrica: 12 meses",
+              "lineStart": 18,
+              "lineEnd": 18,
+              "extractorMode": "duplicate_skipped"
+            }
+          ]
+        },
+        "band": "duplicate",
+        "duplicate": {
+          "duplicateOfId": "quote-a",
+          "duplicateOfCode": "A",
+          "reasonCode": "EXACT_DUPLICATE_SHA256"
+        },
+        "power": {
+          "comparable": true,
+          "meetsRequirement": true,
+          "declaredValue": "1200",
+          "declaredUnit": "kW",
+          "declaredRating": "COP",
+          "reasonCode": "POWER_MEETS_COP_REQUIREMENT"
+        },
+        "missingReasonCodes": [],
+        "unverifiedFieldKeys": [],
+        "originalPriceAmount": "185000",
+        "originalCurrency": "USD",
+        "normalizedPriceUsd": "185000.00",
+        "fxApplied": false,
+        "fxRateUsed": null,
+        "priceDeltaVsBestComparableUsd": null,
+        "deliveryDays": 21,
+        "deliveryDeltaVsFastestComparableDays": null,
+        "warrantyMonths": 12,
+        "reasonCodes": [
+          "EXACT_DUPLICATE_SHA256",
+          "POWER_MEETS_COP_REQUIREMENT"
+        ],
+        "isCompleteForAward": false
+      }
+    ],
+    "summary": {
+      "totalQuotes": 4,
+      "comparableCount": 2,
+      "needsClarificationCount": 1,
+      "duplicateCount": 1,
+      "completeAndCompliantCount": 1,
+      "bestComparableQuoteCode": "A",
+      "lowestComparableUsd": "185000.00",
+      "fastestComparableDays": 21
+    }
+  },
+  "decisions": [
+    {
+      "id": "dec-c5Vy5AJh",
+      "rfqId": "rfq-orinoco-1200kw-cop",
+      "documentId": "quote-a",
+      "documentCode": "A",
+      "action": "shortlist",
+      "actor": "Ingeniería de Procura",
+      "rationale": "Única oferta completa y comparable en kW COP (USD 185.000, 21 días, 12 meses de garantía) mientras se esperan aclaraciones de B y C.",
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.301Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A\"}",
+      "createdAt": "2026-12-20T03:24:06.301Z"
+    },
+    {
+      "id": "dec-graoHVq-",
+      "rfqId": "rfq-orinoco-1200kw-cop",
+      "documentId": "quote-b",
+      "documentCode": "B",
+      "action": "request_clarification",
+      "actor": "Ingeniería de Procura",
+      "rationale": "Oferta en 1.500 kVA PRP no es comparable con 1.200 kW COP sin confirmar cos φ y derating ISO 8528-1; además falta garantía.",
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.300Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"B\"}",
+      "createdAt": "2026-12-20T03:24:06.300Z"
+    },
+    {
+      "id": "dec-kPXqmz_P",
+      "rfqId": "rfq-orinoco-1200kw-cop",
+      "documentId": "quote-a2",
+      "documentCode": "A2",
+      "action": "exclude_duplicate",
+      "actor": "Ingeniería de Procura",
+      "rationale": "Duplicado exacto de A verificado por hash SHA-256 idéntico.",
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.299Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A2\"}",
+      "createdAt": "2026-12-20T03:24:06.299Z"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "draft-b",
+      "rfqId": "rfq-orinoco-1200kw-cop",
+      "documentId": "quote-b",
+      "documentCode": "B",
+      "supplierName": "Beta Power Systems Corp.",
+      "subject": "[Borrador — Consulta Técnica/Comercial] Solicitud Generador >= 1200 kW COP — Cotización B",
+      "body": "Estimado equipo de Beta Power Systems Corp.,\n\nAgradecemos el envío de su cotización B (quote-b.txt) para nuestra solicitud de un generador de al menos 1200 kW COP.\n\nPara poder completar la evaluación técnica y comercial en igualdad de condiciones, solicitamos por favor confirmar los siguientes puntos:\n\n1. Aclaración de potencia nominal (ISO 8528-1): su cotización indica 1500 kVA PRP, mientras nuestra solicitud exige al menos 1200 kW COP (operación continua). Por favor confirmar la potencia nominal exacta en kW COP del equipo ofertado, el factor de potencia (cos φ) y la curva de derating aplicable.\n\n2. Garantía comercial y técnica: su cotización no indica plazo ni cobertura de garantía. Por favor especificar duración (en meses y/o horas de operación), alcance y exclusiones.\n\nAgradecemos su pronta respuesta para continuar con el proceso de evaluación.\n\nSaludos cordiales,\nEquipo de Procura Técnica | Orinoco Energy Solutions\n(BORRADOR GENERADO PARA REVISIÓN HUMANA — NO ENVIADO)",
+      "missingReasonCodes": [
+        "MISSING_WARRANTY",
+        "POWER_UNIT_OR_RATING_NOT_COMPARABLE"
+      ],
+      "status": "draft",
+      "updatedAt": "2026-12-20T03:24:06.296Z"
+    },
+    {
+      "id": "draft-c",
+      "rfqId": "rfq-orinoco-1200kw-cop",
+      "documentId": "quote-c",
+      "documentCode": "C",
+      "supplierName": "Gamma EuroGen GmbH",
+      "subject": "[Borrador — Consulta Técnica/Comercial] Solicitud Generador >= 1200 kW COP — Cotización C",
+      "body": "Estimado equipo de Gamma EuroGen GmbH,\n\nAgradecemos el envío de su cotización C (quote-c.txt) para nuestra solicitud de un generador de al menos 1200 kW COP.\n\nPara poder completar la evaluación técnica y comercial en igualdad de condiciones, solicitamos por favor confirmar los siguientes puntos:\n\n1. Garantía comercial y técnica: su cotización no indica plazo ni cobertura de garantía. Por favor especificar duración (en meses y/o horas de operación), alcance y exclusiones.\n\n2. Moneda y validez: observamos que la oferta está expresada en EUR (170000). Por favor confirmar validez de la cotización y si disponen de alternativa facturable en USD.\n\nAgradecemos su pronta respuesta para continuar con el proceso de evaluación.\n\nSaludos cordiales,\nEquipo de Procura Técnica | Orinoco Energy Solutions\n(BORRADOR GENERADO PARA REVISIÓN HUMANA — NO ENVIADO)",
+      "missingReasonCodes": [
+        "MISSING_WARRANTY"
+      ],
+      "status": "draft",
+      "updatedAt": "2026-12-20T03:24:06.296Z"
+    }
+  ],
+  "aiLiveEnabled": false
+}
