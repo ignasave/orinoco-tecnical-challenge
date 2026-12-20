@@ -39,12 +39,7 @@ export type Currency = z.infer<typeof CurrencySchema>;
 export const FieldStatusSchema = z.enum(['verified', 'missing', 'unverified_quote']);
 export type FieldStatus = z.infer<typeof FieldStatusSchema>;
 
-export const ExtractorModeSchema = z.enum([
-  'replay',
-  'deterministic',
-  'openai',
-  'duplicate_skipped',
-]);
+export const ExtractorModeSchema = z.enum(['replay', 'openai', 'duplicate_skipped']);
 export type ExtractorMode = z.infer<typeof ExtractorModeSchema>;
 
 export const ComparisonBandSchema = z.enum(['comparable', 'needs_clarification', 'duplicate']);

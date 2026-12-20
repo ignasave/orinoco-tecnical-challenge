@@ -3,13 +3,16 @@ import path from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createDbConnection, initSchema, type DbConnection } from '../../src/db/client.js';
 import { seedOrinocoDatabase } from '../../src/db/seed-data.js';
-import { extractQuoteDeterministically } from '../../src/domain/fallback-extractor.js';
-import type { QuoteExtractor } from '../../src/llm/extractor.js';
+import { verifyExtractionFields } from '../../src/domain/normalize-extraction.js';
+import { OpenAiQuoteExtractor, type QuoteExtractor } from '../../src/llm/extractor.js';
 import { buildServer } from '../../src/server/app.js';
 import { TriageService, type WorkspacePayload } from '../../src/services/triage.service.js';
 
 const TEST_DB_PATH = path.resolve(process.cwd(), 'data/orinoco_test.db');
 const TEST_DB_URL = `file:${TEST_DB_PATH}`;
+
+const QUOTE_D_TEXT =
+  'Generador 1.300 kW COP. Precio total: EUR 165.000. Entrega: 18 días. Garantía: 24 meses.';
 
 describe('Orinoco API + SQLite integration', () => {
   let conn: DbConnection;
@@ -24,11 +27,30 @@ describe('Orinoco API + SQLite integration', () => {
   beforeEach(async () => {
     await seedOrinocoDatabase(conn.db);
     extractSpy = vi.fn(async (rawText: string) => ({
-      fields: extractQuoteDeterministically(rawText, 'deterministic'),
-      mode: 'deterministic' as const,
+      fields: verifyExtractionFields(
+        rawText,
+        {
+          powerValue: '1300',
+          powerValueQuote: '1.300 kW COP',
+          powerUnit: 'kW',
+          powerUnitQuote: '1.300 kW COP',
+          powerRating: 'COP',
+          powerRatingQuote: '1.300 kW COP',
+          priceAmount: '165000',
+          priceAmountQuote: 'EUR 165.000',
+          priceCurrency: 'EUR',
+          priceCurrencyQuote: 'EUR 165.000',
+          deliveryDays: '18',
+          deliveryDaysQuote: '18 días',
+          warrantyMonths: '24',
+          warrantyMonthsQuote: 'Garantía: 24 meses',
+        },
+        'openai',
+      ),
+      mode: 'openai' as const,
     }));
     const extractor: QuoteExtractor = {
-      isLiveEnabled: () => false,
+      isLiveEnabled: () => true,
       extract: extractSpy,
     };
     const service = new TriageService(conn.db, extractor);
@@ -57,15 +79,13 @@ describe('Orinoco API + SQLite integration', () => {
   });
 
   it('dynamically ingests a new quote D and short-circuits exact duplicates with 0 extractor calls', async () => {
-    // 1. Add a new valid quote D (1.300 kW COP, EUR 165.000 = USD 181.500, 18 days, 24 months)
     const createD = await app.inject({
       method: 'POST',
       url: '/api/quotes',
       payload: {
         code: 'D',
         supplierName: 'Delta Energy Corp.',
-        rawText:
-          'Generador 1.300 kW COP. Precio total: EUR 165.000. Entrega: 18 días. Garantía: 24 meses.',
+        rawText: QUOTE_D_TEXT,
       },
     });
     expect(createD.statusCode).toBe(201);
@@ -78,15 +98,14 @@ describe('Orinoco API + SQLite integration', () => {
     expect(wsAfterD.evaluation.comparable.map((q) => q.document.code)).toEqual(['D', 'A', 'C']);
     expect(wsAfterD.evaluation.comparable[0]?.normalizedPriceUsd).toBe('181500.00');
 
-    // 2. Upload an exact duplicate of D -> must skip extractor (0 additional calls)
+    // Upload an exact duplicate of D -> must skip extractor (0 additional calls)
     const createD2 = await app.inject({
       method: 'POST',
       url: '/api/quotes',
       payload: {
         code: 'D2',
         supplierName: 'Delta Energy Corp. (Reenvío)',
-        rawText:
-          'Generador 1.300 kW COP. Precio total: EUR 165.000. Entrega: 18 días. Garantía: 24 meses.',
+        rawText: QUOTE_D_TEXT,
       },
     });
     expect(createD2.statusCode).toBe(201);
@@ -94,6 +113,24 @@ describe('Orinoco API + SQLite integration', () => {
       'duplicate_skipped',
     );
     expect(extractSpy).toHaveBeenCalledTimes(1); // Still 1!
+  });
+
+  it('returns explicit 503 LLM_UNAVAILABLE when OPENAI_API_KEY is missing instead of falling back silently', async () => {
+    const offlineApp = buildServer(
+      new TriageService(conn.db, new OpenAiQuoteExtractor({ apiKey: '' })),
+    );
+
+    const res = await offlineApp.inject({
+      method: 'POST',
+      url: '/api/quotes',
+      payload: {
+        code: 'E',
+        supplierName: 'Epsilon Generators',
+        rawText: 'Generador 1.400 kW COP, USD 190.000, entrega 20 días, garantía 12 meses.',
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json<{ error: { code: string } }>().error.code).toBe('LLM_UNAVAILABLE');
   });
 
   it('persists decisions and draft edits across fresh DB connections and includes them in the report', async () => {

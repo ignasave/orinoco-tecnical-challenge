@@ -22,7 +22,7 @@ async function main() {
 
   await app.listen({ port, host: '127.0.0.1' });
   console.log(
-    `Orinoco API listening on http://127.0.0.1:${port} (AI live mode: ${extractor.isLiveEnabled() ? 'enabled' : 'offline/deterministic'})`,
+    `Orinoco API listening on http://127.0.0.1:${port} (AI live mode: ${extractor.isLiveEnabled() ? 'enabled' : 'replay-only'})`,
   );
 }
 

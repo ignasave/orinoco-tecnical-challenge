@@ -164,7 +164,7 @@ export class TriageService {
   async ingestQuote(
     input: CreateQuoteInput,
     locale: Locale = 'es',
-  ): Promise<{ quote: QuoteDocument; warning?: string }> {
+  ): Promise<{ quote: QuoteDocument }> {
     const { rfq, documents } = await this.loadRfqAndDocs();
 
     if (documents.some((d) => d.code.toLowerCase() === input.code.toLowerCase())) {
@@ -181,7 +181,6 @@ export class TriageService {
 
     let extracted: ExtractedField[];
     let mode: QuoteDocument['extractorMode'];
-    let warning: string | undefined;
 
     if (exactMatch) {
       // Zero-cost duplicate short-circuit: skip LLM completely
@@ -194,7 +193,6 @@ export class TriageService {
       const result = await this.extractor.extract(input.rawText);
       extracted = result.fields;
       mode = result.mode;
-      warning = result.warning;
     }
 
     const docId = `quote-${nanoid(8)}`;
@@ -261,7 +259,7 @@ export class TriageService {
       }
     });
 
-    return { quote: newDoc, warning };
+    return { quote: newDoc };
   }
 
   async recordDecision(input: CreateDecisionInput): Promise<DecisionRecord> {

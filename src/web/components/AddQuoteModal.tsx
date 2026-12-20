@@ -5,6 +5,7 @@ import type { CreateQuoteInput } from '../../contracts/index.js';
 
 interface Props {
   open: boolean;
+  aiLiveEnabled: boolean;
   isSubmitting: boolean;
   errorMessage: string | null;
   onClose: () => void;
@@ -28,7 +29,14 @@ Para: Orinoco Energy Solutions — Solicitud Generador >= 1.200 kW COP
 4. Garantía:
    Garantía integral: 24 meses.`;
 
-export function AddQuoteModal({ open, isSubmitting, errorMessage, onClose, onSubmit }: Props) {
+export function AddQuoteModal({
+  open,
+  aiLiveEnabled,
+  isSubmitting,
+  errorMessage,
+  onClose,
+  onSubmit,
+}: Props) {
   const { t } = useTranslation();
   const [code, setCode] = useState('');
   const [supplierName, setSupplierName] = useState('');
@@ -87,6 +95,11 @@ export function AddQuoteModal({ open, isSubmitting, errorMessage, onClose, onSub
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 px-6 py-4">
+          {!aiLiveEnabled && (
+            <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              {t('addQuote.noKeyWarning')}
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-700">

@@ -4,14 +4,13 @@ import {
   type ExtractedField,
   type ExtractorMode,
 } from '../contracts/index.js';
-import { extractQuoteDeterministically } from '../domain/fallback-extractor.js';
 import { verifyExtractionFields } from '../domain/normalize-extraction.js';
+import { AppError } from '../services/errors.js';
 import { redactSecrets } from './redact.js';
 
 export interface ExtractionResult {
   fields: ExtractedField[];
   mode: ExtractorMode;
-  warning?: string;
 }
 
 export interface QuoteExtractor {
@@ -51,10 +50,11 @@ export class OpenAiQuoteExtractor implements QuoteExtractor {
 
   async extract(rawText: string): Promise<ExtractionResult> {
     if (!this.client) {
-      return {
-        fields: extractQuoteDeterministically(rawText, 'deterministic'),
-        mode: 'deterministic',
-      };
+      throw new AppError(
+        'LLM_UNAVAILABLE',
+        'OPENAI_API_KEY no está configurada. Configurala en .env para extraer nuevas cotizaciones con IA.',
+        503,
+      );
     }
 
     try {
@@ -89,14 +89,12 @@ export class OpenAiQuoteExtractor implements QuoteExtractor {
         err instanceof Error ? err.message : 'Unknown extraction error',
         [this.apiKey],
       );
-      console.warn(
-        `[extractor] OpenAI extraction failed, falling back to deterministic parser: ${safeMsg}`,
+      console.warn(`[extractor] OpenAI extraction failed: ${safeMsg}`);
+      throw new AppError(
+        'LLM_UNAVAILABLE',
+        'No se pudo extraer la cotización con OpenAI. Verificá tu API key o intentá nuevamente.',
+        503,
       );
-      return {
-        fields: extractQuoteDeterministically(rawText, 'deterministic'),
-        mode: 'deterministic',
-        warning: 'LLM_FALLBACK_USED',
-      };
     }
   }
 }

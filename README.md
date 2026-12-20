@@ -25,8 +25,8 @@ pnpm db:seed        # crea data/orinoco.db y carga A, B, C, A2 + borradores inic
 pnpm dev            # levanta API (http://127.0.0.1:3001) y UI (http://localhost:5173)
 ```
 
-- **Sin credenciales**: la aplicación funciona 100% offline con costo `$0` usando extracción determinista/replay.
-- **Modo IA opcional**: copiar `.env.example` a `.env` y configurar `OPENAI_API_KEY` (modelo por defecto: `gpt-5.4-mini`) para extraer nuevas cotizaciones pegadas o subidas con OpenAI. Si la llamada falla o la clave falta, degrada automáticamente al extractor determinista.
+- **Sin credenciales (modo replay)**: la aplicación arranca con las extracciones grabadas de A, B, C y A2 (`fixtures/recordings.json`, verificadas verbatim contra `fixtures/quotes/*.txt`), permitiendo recorrer todo el flujo a costo `$0`.
+- **Extracción de nuevas cotizaciones con IA**: copiar `.env.example` a `.env` y configurar `OPENAI_API_KEY` (modelo por defecto: `gpt-5.4-mini`). Si la clave no está configurada o el proveedor falla, la API responde explícitamente `503 LLM_UNAVAILABLE` en lugar de degradar en silencio a heurísticas frágiles. Los duplicados exactos siguen detectándose por `SHA-256` sin llamar al modelo (`0 tokens`).
 - **Reiniciar estado**: usar el botón **Reiniciar demo** en la UI o ejecutar `pnpm db:reset`.
 
 ---
@@ -64,12 +64,12 @@ Más detalle en [docs/decisions.md](docs/decisions.md) y [docs/assumptions.md](d
 ### Manejo de errores
 
 - **Taxonomía cerrada**: todas las respuestas de error usan `{ error: { code, message, details? } }` con códigos estables (`VALIDATION_ERROR`, `NOT_FOUND`, `LLM_UNAVAILABLE`, `INTERNAL_ERROR`).
-- **Degradación elegante**: si `OPENAI_API_KEY` falta, vence o devuelve timeout/401/429, el extractor degrada al parser determinista y registra una advertencia sanitizada sin interrumpir el flujo.
+- **Errores explícitos (sin degradación silenciosa)**: si `OPENAI_API_KEY` falta, vence o devuelve timeout/401/429, el servidor responde `503 LLM_UNAVAILABLE` con mensaje claro en UI y log sanitizado, evitando depender de parsers regex paralelos que puedan omitir datos en silencio.
 - **Atomicidad**: la ingesta de documento + campos extraídos + borrador inicial se ejecuta dentro de una única transacción SQLite.
 
 ### Costos
 
-- **Modo por defecto (offline / determinista)**: **$0,00**.
+- **Demo inicial (modo replay)**: **$0,00** (extracciones grabadas en `fixtures/recordings.json`, verificadas verbatim en código).
 - **Modo IA opcional (`gpt-5.4-mini`)**: ~1.500 tokens por cotización nueva (`< USD 0,001` por cotización).
 - **Caché anti-duplicados por SHA-256**: antes de invocar al modelo se calcula el hash del texto; los duplicados exactos (como **A2**) se resuelven con **0 tokens**. Además, el LLM nunca se vuelve a invocar para recalcular comparaciones, FX ni reportes.
 

@@ -4,8 +4,8 @@ export const en = {
     subtitle: 'Technical Quote Triage & Comparison',
     requirementLabel: 'Minimum requirement',
     fxLabel: 'Fictional FX rate',
-    aiModeLive: 'Live AI (OpenAI)',
-    aiModeOffline: 'Offline / deterministic mode ($0)',
+    aiModeLive: 'OpenAI active',
+    aiModeOffline: 'Replay mode (no API key)',
     addQuote: 'Add quote',
     resetDemo: 'Reset demo',
     resetting: 'Resetting...',
@@ -132,7 +132,9 @@ export const en = {
   addQuote: {
     title: 'Add new quote',
     subtitle:
-      'Paste quote text or upload a .txt/.md file. Exact duplicates are caught by SHA-256 with 0 AI calls.',
+      'Paste quote text or upload a .txt/.md file. Exact duplicates are caught by SHA-256 (0 tokens); new quotes are extracted via OpenAI.',
+    noKeyWarning:
+      'OPENAI_API_KEY is not configured in .env. Exact duplicate detection works without a key; set OPENAI_API_KEY and restart the server to extract new quotes.',
     codeLabel: 'Code',
     codePlaceholder: 'e.g. D',
     supplierLabel: 'Supplier',

@@ -4,8 +4,8 @@ export const es = {
     subtitle: 'Evaluación y Comparación Técnica de Cotizaciones',
     requirementLabel: 'Requisito mínimo',
     fxLabel: 'Cambio ficticio',
-    aiModeLive: 'IA en vivo (OpenAI)',
-    aiModeOffline: 'Modo offline / determinista ($0)',
+    aiModeLive: 'OpenAI activo',
+    aiModeOffline: 'Modo replay (sin API key)',
     addQuote: 'Agregar cotización',
     resetDemo: 'Reiniciar demo',
     resetting: 'Reiniciando...',
@@ -133,7 +133,9 @@ export const es = {
   addQuote: {
     title: 'Agregar nueva cotización',
     subtitle:
-      'Pegá el texto de una cotización o cargá un archivo .txt/.md. Los duplicados exactos se detectan por SHA-256 con 0 llamadas a IA.',
+      'Pegá el texto de una cotización o cargá un archivo .txt/.md. Los duplicados exactos se detectan por SHA-256 (0 tokens); las cotizaciones nuevas se extraen con OpenAI.',
+    noKeyWarning:
+      'OPENAI_API_KEY no está configurada en .env. Podés probar detección de duplicados exactos sin API key; para extraer una cotización nueva, configurá OPENAI_API_KEY y reiniciá el servidor.',
     codeLabel: 'Código',
     codePlaceholder: 'Ej. D',
     supplierLabel: 'Proveedor',

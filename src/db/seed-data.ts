@@ -1,11 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { nanoid } from 'nanoid';
-import type { QuoteDocument, RfqConfig } from '../contracts/index.js';
+import {
+  LlmExtractionOutputSchema,
+  type LlmExtractionOutput,
+  type QuoteDocument,
+  type RfqConfig,
+} from '../contracts/index.js';
 import { evaluateQuotes } from '../domain/comparison.js';
 import { buildSupplierDrafts } from '../domain/drafts.js';
 import { computeContentHash } from '../domain/duplicates.js';
-import { extractQuoteDeterministically } from '../domain/fallback-extractor.js';
+import { verifyExtractionFields } from '../domain/normalize-extraction.js';
 import type { AppDb } from './client.js';
 import {
   decisions,
@@ -56,6 +61,16 @@ const FIXTURE_SPECS: SeedFixtureSpec[] = [
   },
 ];
 
+export function loadRecordedExtractions(): Record<string, LlmExtractionOutput> {
+  const recordingsPath = path.resolve(process.cwd(), 'fixtures/recordings.json');
+  const raw = JSON.parse(readFileSync(recordingsPath, 'utf8')) as Record<string, unknown>;
+  const parsed: Record<string, LlmExtractionOutput> = {};
+  for (const [filename, entry] of Object.entries(raw)) {
+    parsed[filename] = LlmExtractionOutputSchema.parse(entry);
+  }
+  return parsed;
+}
+
 export async function seedOrinocoDatabase(db: AppDb): Promise<void> {
   const rfq: RfqConfig = {
     id: DEFAULT_RFQ_ID,
@@ -64,6 +79,8 @@ export async function seedOrinocoDatabase(db: AppDb): Promise<void> {
     fxEurToUsd: '1.10',
     fxNote: 'Cambio ficticio fijo (1 EUR = 1,10 USD)',
   };
+
+  const recordings = loadRecordedExtractions();
 
   await db.transaction(async (tx) => {
     await tx.delete(supplierDrafts);
@@ -89,13 +106,15 @@ export async function seedOrinocoDatabase(db: AppDb): Promise<void> {
       const rawText = readFileSync(fullPath, 'utf8');
       const sha256 = computeContentHash(rawText);
       const isExactDup = seenHashes.has(sha256);
-      const mode = isExactDup ? 'duplicate_skipped' : 'replay';
+      const mode: QuoteDocument['extractorMode'] = isExactDup ? 'duplicate_skipped' : 'replay';
       seenHashes.add(sha256);
 
-      const fields = extractQuoteDeterministically(rawText, 'replay').map((f) => ({
-        ...f,
-        extractorMode: mode as QuoteDocument['extractorMode'],
-      }));
+      const recorded = recordings[spec.filename];
+      if (!recorded) {
+        throw new Error(`Missing recorded extraction for fixture ${spec.filename}`);
+      }
+
+      const fields = verifyExtractionFields(rawText, recorded, mode);
 
       await tx.insert(quoteDocuments).values({
         id: spec.id,

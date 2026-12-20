@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { QuoteDocument, RfqConfig } from '../contracts/index.js';
+import {
+  LlmExtractionOutputSchema,
+  type LlmExtractionOutput,
+  type QuoteDocument,
+  type RfqConfig,
+} from '../contracts/index.js';
 import { verifyCitation } from './citations.js';
 import { evaluateQuotes } from './comparison.js';
 import { buildSupplierDrafts } from './drafts.js';
 import { computeContentHash } from './duplicates.js';
-import { extractQuoteDeterministically } from './fallback-extractor.js';
 import { verifyExtractionFields } from './normalize-extraction.js';
 import { buildComparisonReport } from './report.js';
 
@@ -18,6 +22,10 @@ const RFQ: RfqConfig = {
   fxNote: 'Fictional fixed rate (1 EUR = 1.10 USD)',
 };
 
+const RECORDINGS = JSON.parse(
+  readFileSync(path.resolve(process.cwd(), 'fixtures/recordings.json'), 'utf8'),
+) as Record<string, LlmExtractionOutput>;
+
 function loadFixtureQuote(
   id: string,
   code: string,
@@ -26,6 +34,7 @@ function loadFixtureQuote(
 ): QuoteDocument {
   const fullPath = path.resolve(process.cwd(), 'fixtures/quotes', filename);
   const rawText = readFileSync(fullPath, 'utf8');
+  const recorded = LlmExtractionOutputSchema.parse(RECORDINGS[filename]);
   return {
     id,
     code,
@@ -35,7 +44,7 @@ function loadFixtureQuote(
     sha256: computeContentHash(rawText),
     extractorMode: 'replay',
     createdAt: '2026-12-19T00:00:00.000Z',
-    fields: extractQuoteDeterministically(rawText, 'replay'),
+    fields: verifyExtractionFields(rawText, recorded, 'replay'),
   };
 }
 
@@ -84,6 +93,7 @@ describe('Orinoco quote evaluation domain', () => {
 
   it('detects structural duplicates even when raw text header differs', () => {
     const modifiedText = `REENVIO POR EMAIL\n${quoteA.rawText}`;
+    const recordedA = LlmExtractionOutputSchema.parse(RECORDINGS['quote-a.txt']);
     const quoteACopy: QuoteDocument = {
       ...quoteA,
       id: 'q-a-repost',
@@ -91,7 +101,7 @@ describe('Orinoco quote evaluation domain', () => {
       filename: 'quote-a-forwarded.txt',
       rawText: modifiedText,
       sha256: computeContentHash(modifiedText),
-      fields: extractQuoteDeterministically(modifiedText, 'deterministic'),
+      fields: verifyExtractionFields(modifiedText, recordedA, 'openai'),
     };
 
     const result = evaluateQuotes(RFQ, [quoteA, quoteACopy]);

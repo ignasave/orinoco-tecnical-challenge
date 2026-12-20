@@ -247,6 +247,7 @@ export function App() {
 
       <AddQuoteModal
         open={addOpen}
+        aiLiveEnabled={aiLiveEnabled}
         isSubmitting={createQuoteMutation.isPending}
         errorMessage={createQuoteMutation.error?.message ?? null}
         onClose={() => {
