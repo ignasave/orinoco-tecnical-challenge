@@ -18,5 +18,5 @@ Single TypeScript package: React 19 + Vite + Tailwind + i18next in `src/web`, Fa
 - Power ratings are never assumed equivalent (`kVA PRP` is never converted to `kW COP`).
 - Every extracted field requires a verbatim `sourceQuote` verified in code against the raw document.
 - Supplier inquiry drafts are strictly draft-only (`status: 'draft'`); this app never sends emails.
-- Code, identifiers, and comments are in English; UI copy is localized via i18n (`es` default, `en` supported).
+- Code, identifiers, and comments are in English; UI copy is in Spanish via i18n (`es`).
 - Never commit `.env` files, credentials, or real data.

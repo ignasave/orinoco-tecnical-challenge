@@ -56,7 +56,7 @@ pnpm dev            # levanta API (http://127.0.0.1:3001) y UI (http://localhost
 
 ## Arquitectura
 
-- **Un solo paquete TypeScript**: React 19 + Vite + Tailwind CSS + `i18next` (`es`/`en`) en `src/web`, Fastify 5 en `src/server`, Drizzle + SQLite (`@libsql/client`) en `src/db`, contratos Zod compartidos en `src/contracts`, adaptador OpenAI opcional en `src/llm`.
+- **Un solo paquete TypeScript**: React 19 + Vite + Tailwind CSS + `i18next` (UI en español) en `src/web`, Fastify 5 en `src/server`, Drizzle + SQLite (`@libsql/client`) en `src/db`, contratos Zod compartidos en `src/contracts`, adaptador OpenAI opcional en `src/llm`.
 - **Dominio puro (`src/domain`)**: cero imports de React, Fastify, Drizzle, libSQL u OpenAI (enforced por ESLint `no-restricted-imports`).
 - **Aritmética decimal precisa (`src/domain/money.ts`)**: `BigNumber.clone` aislado (`DECIMAL_PLACES: 6`, `ROUND_HALF_UP`, `RANGE: [-15, 15]`) y strings decimales canónicos en DB/API para eliminar errores de coma flotante.
 
