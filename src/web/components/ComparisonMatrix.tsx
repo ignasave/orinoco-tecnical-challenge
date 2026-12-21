@@ -1,12 +1,11 @@
 import { AlertTriangle, CheckCircle2, Copy, Eye, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { ExtractedField, FieldKey, Locale, QuoteDocument } from '../../contracts/index.js';
+import type { ExtractedField, FieldKey, QuoteDocument } from '../../contracts/index.js';
 import type { ComparisonEvaluation, EvaluatedQuote } from '../../domain/comparison.js';
 import { formatCanonicalMoney, formatCanonicalNumber } from '../api.js';
 
 interface Props {
   evaluation: ComparisonEvaluation;
-  locale: Locale;
   onInspect: (document: QuoteDocument, field: ExtractedField | null) => void;
 }
 
@@ -14,7 +13,7 @@ function findField(doc: QuoteDocument, key: FieldKey): ExtractedField | null {
   return doc.fields.find((f) => f.fieldKey === key) ?? null;
 }
 
-export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
+export function ComparisonMatrix({ evaluation, onInspect }: Props) {
   const { t } = useTranslation();
 
   const renderRow = (
@@ -62,7 +61,7 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
               }`}
             >
               {item.power.declaredValue
-                ? `${formatCanonicalNumber(item.power.declaredValue, locale)} ${item.power.declaredUnit ?? ''} ${item.power.declaredRating ?? ''}`
+                ? `${formatCanonicalNumber(item.power.declaredValue)} ${item.power.declaredUnit ?? ''} ${item.power.declaredRating ?? ''}`
                 : t('table.notStated')}
             </div>
             {!item.power.comparable && (
@@ -78,7 +77,7 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
             className="text-left hover:underline"
           >
             <div className="text-sm font-medium text-slate-900">
-              {formatCanonicalMoney(item.originalPriceAmount, item.originalCurrency, locale)}
+              {formatCanonicalMoney(item.originalPriceAmount, item.originalCurrency)}
             </div>
             {item.fxApplied && (
               <div className="text-xs text-slate-500">FX {evaluation.rfq.fxEurToUsd}</div>
@@ -93,7 +92,7 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
             className="text-left hover:underline"
           >
             <div className="text-sm font-semibold text-slate-900">
-              {formatCanonicalMoney(item.normalizedPriceUsd, 'USD', locale)}
+              {formatCanonicalMoney(item.normalizedPriceUsd, 'USD')}
             </div>
             {bandType === 'comparable' && item.priceDeltaVsBestComparableUsd !== null && (
               <div
@@ -106,11 +105,7 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
                 {item.priceDeltaVsBestComparableUsd === '0.00'
                   ? t('table.bestPrice')
                   : t('table.deltaBest', {
-                      amount: formatCanonicalMoney(
-                        item.priceDeltaVsBestComparableUsd,
-                        'USD',
-                        locale,
-                      ),
+                      amount: formatCanonicalMoney(item.priceDeltaVsBestComparableUsd, 'USD'),
                     })}
               </div>
             )}
@@ -186,7 +181,7 @@ export function ComparisonMatrix({ evaluation, locale, onInspect }: Props) {
                   }`}
                 >
                   {t(`reasons.${code}`, {
-                    minPower: formatCanonicalNumber(evaluation.rfq.minPowerKwCop, locale),
+                    minPower: formatCanonicalNumber(evaluation.rfq.minPowerKwCop),
                     fxRate: evaluation.rfq.fxEurToUsd,
                   })}
                 </span>

@@ -875,37 +875,37 @@
   },
   "decisions": [
     {
-      "id": "dec-c5Vy5AJh",
+      "id": "dec-VB3tw-Xc",
       "rfqId": "rfq-orinoco-1200kw-cop",
       "documentId": "quote-a",
       "documentCode": "A",
       "action": "shortlist",
       "actor": "Ingeniería de Procura",
       "rationale": "Única oferta completa y comparable en kW COP (USD 185.000, 21 días, 12 meses de garantía) mientras se esperan aclaraciones de B y C.",
-      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.301Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A\"}",
-      "createdAt": "2026-12-20T03:24:06.301Z"
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-21T15:26:10.468Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A\"}",
+      "createdAt": "2026-12-21T15:26:10.468Z"
     },
     {
-      "id": "dec-graoHVq-",
+      "id": "dec-tXbgCZAa",
       "rfqId": "rfq-orinoco-1200kw-cop",
       "documentId": "quote-b",
       "documentCode": "B",
       "action": "request_clarification",
       "actor": "Ingeniería de Procura",
       "rationale": "Oferta en 1.500 kVA PRP no es comparable con 1.200 kW COP sin confirmar cos φ y derating ISO 8528-1; además falta garantía.",
-      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.300Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"B\"}",
-      "createdAt": "2026-12-20T03:24:06.300Z"
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-21T15:26:10.467Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"B\"}",
+      "createdAt": "2026-12-21T15:26:10.467Z"
     },
     {
-      "id": "dec-kPXqmz_P",
+      "id": "dec-gsxeONwr",
       "rfqId": "rfq-orinoco-1200kw-cop",
       "documentId": "quote-a2",
       "documentCode": "A2",
       "action": "exclude_duplicate",
       "actor": "Ingeniería de Procura",
       "rationale": "Duplicado exacto de A verificado por hash SHA-256 idéntico.",
-      "snapshotJson": "{\"evaluatedAt\":\"2026-12-20T03:24:06.299Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A2\"}",
-      "createdAt": "2026-12-20T03:24:06.299Z"
+      "snapshotJson": "{\"evaluatedAt\":\"2026-12-21T15:26:10.466Z\",\"summary\":{\"totalQuotes\":4,\"comparableCount\":2,\"needsClarificationCount\":1,\"duplicateCount\":1,\"completeAndCompliantCount\":1,\"bestComparableQuoteCode\":\"A\",\"lowestComparableUsd\":\"185000.00\",\"fastestComparableDays\":21},\"targetCode\":\"A2\"}",
+      "createdAt": "2026-12-21T15:26:10.466Z"
     }
   ],
   "drafts": [
@@ -922,7 +922,7 @@
         "POWER_UNIT_OR_RATING_NOT_COMPARABLE"
       ],
       "status": "draft",
-      "updatedAt": "2026-12-20T03:24:06.296Z"
+      "updatedAt": "2026-12-21T15:26:10.463Z"
     },
     {
       "id": "draft-c",
@@ -936,7 +936,7 @@
         "MISSING_WARRANTY"
       ],
       "status": "draft",
-      "updatedAt": "2026-12-20T03:24:06.296Z"
+      "updatedAt": "2026-12-21T15:26:10.463Z"
     }
   ],
   "aiLiveEnabled": false

@@ -3,7 +3,6 @@ import type {
   CreateDecisionInput,
   CreateQuoteInput,
   DecisionRecord,
-  Locale,
   QuoteDocument,
   SupplierDraft,
   UpdateDraftInput,
@@ -48,8 +47,8 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getWorkspace: () => request<WorkspaceResponse>('/api/workspace'),
-  createQuote: (input: CreateQuoteInput, locale: Locale) =>
-    request<{ quote: QuoteDocument; warning?: string }>(`/api/quotes?locale=${locale}`, {
+  createQuote: (input: CreateQuoteInput) =>
+    request<{ quote: QuoteDocument }>('/api/quotes', {
       method: 'POST',
       body: JSON.stringify(input),
     }),
@@ -68,30 +67,26 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(input),
     }),
-  getReport: (locale: Locale) => request<ComparisonReport>(`/api/report?locale=${locale}`),
+  getReport: () => request<ComparisonReport>('/api/report'),
   resetWorkspace: () => request<WorkspaceResponse>('/api/reset', { method: 'POST', body: '{}' }),
 };
 
 /**
- * Formats a canonical decimal string (e.g. "187000.00") according to the active UI locale.
+ * Formats a canonical decimal string (e.g. "187000.00") for Spanish UI display.
  */
-export function formatCanonicalMoney(
-  amount: string | null,
-  currency: string | null,
-  locale: Locale,
-): string {
+export function formatCanonicalMoney(amount: string | null, currency: string | null): string {
   if (!amount || !currency) return '—';
   const num = Number(amount);
-  const formatted = new Intl.NumberFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+  const formatted = new Intl.NumberFormat('es-ES', {
     minimumFractionDigits: amount.includes('.') ? 2 : 0,
     maximumFractionDigits: 2,
   }).format(num);
   return `${currency} ${formatted}`;
 }
 
-export function formatCanonicalNumber(value: string | null, locale: Locale): string {
+export function formatCanonicalNumber(value: string | null): string {
   if (!value) return '—';
-  return new Intl.NumberFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+  return new Intl.NumberFormat('es-ES', {
     maximumFractionDigits: 2,
   }).format(Number(value));
 }

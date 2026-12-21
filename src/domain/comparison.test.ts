@@ -142,32 +142,31 @@ describe('Orinoco quote evaluation domain', () => {
 
   it('generates draft-only supplier inquiries for B and C (never A or duplicate A2)', () => {
     const evaluation = evaluateQuotes(RFQ, [quoteA, quoteB, quoteC, quoteA2]);
-    const draftsEs = buildSupplierDrafts(evaluation, 'es');
+    const drafts = buildSupplierDrafts(evaluation);
 
-    expect(draftsEs.map((d) => d.documentCode)).toEqual(['C', 'B']);
-    for (const draft of draftsEs) {
+    expect(drafts.map((d) => d.documentCode)).toEqual(['C', 'B']);
+    for (const draft of drafts) {
       expect(draft.status).toBe('draft');
       expect(draft.body).toContain('NO ENVIADO');
     }
 
-    const draftB = draftsEs.find((d) => d.documentCode === 'B')!;
+    const draftB = drafts.find((d) => d.documentCode === 'B')!;
     expect(draftB.body).toContain('ISO 8528-1');
     expect(draftB.body).toContain('kW COP');
     expect(draftB.body).toContain('Garantía');
 
-    const draftC = draftsEs.find((d) => d.documentCode === 'C')!;
+    const draftC = drafts.find((d) => d.documentCode === 'C')!;
     expect(draftC.body).toContain('Garantía');
     expect(draftC.body).toContain('EUR');
   });
 
-  it('builds auditable Markdown reports in both es and en', () => {
+  it('builds auditable Markdown reports with findings and FX details', () => {
     const evaluation = evaluateQuotes(RFQ, [quoteA, quoteB, quoteC, quoteA2]);
-    const reportEs = buildComparisonReport(evaluation, [], 'es', '2026-12-19T12:00:00.000Z');
-    const reportEn = buildComparisonReport(evaluation, [], 'en', '2026-12-19T12:00:00.000Z');
+    const report = buildComparisonReport(evaluation, [], '2026-12-19T12:00:00.000Z');
 
-    expect(reportEs.markdown).toContain('USD 187000.00');
-    expect(reportEs.markdown).toContain('EXACT_DUPLICATE_SHA256');
-    expect(reportEs.markdown).toContain('POWER_UNIT_OR_RATING_NOT_COMPARABLE');
-    expect(reportEn.markdown).toContain('Not Comparable Without Technical Clarification');
+    expect(report.markdown).toContain('USD 187000.00');
+    expect(report.markdown).toContain('EXACT_DUPLICATE_SHA256');
+    expect(report.markdown).toContain('POWER_UNIT_OR_RATING_NOT_COMPARABLE');
+    expect(report.markdown).toContain('No comparables sin aclaración técnica');
   });
 });

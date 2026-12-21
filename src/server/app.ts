@@ -4,7 +4,6 @@ import { ZodError } from 'zod';
 import {
   CreateDecisionInputSchema,
   CreateQuoteInputSchema,
-  LocaleSchema,
   UpdateDraftInputSchema,
   UpdateRfqInputSchema,
 } from '../contracts/index.js';
@@ -31,7 +30,7 @@ export function buildServer(service: TriageService): FastifyInstance {
       return reply.status(400).send({
         error: {
           code: 'VALIDATION_ERROR',
-          message: 'Invalid request payload.',
+          message: 'Datos de entrada inválidos.',
           details: { issues: error.issues },
         },
       });
@@ -40,7 +39,7 @@ export function buildServer(service: TriageService): FastifyInstance {
     return reply.status(500).send({
       error: {
         code: 'INTERNAL_ERROR',
-        message: 'Unexpected server error.',
+        message: 'Error inesperado del servidor.',
       },
     });
   });
@@ -53,9 +52,7 @@ export function buildServer(service: TriageService): FastifyInstance {
 
   app.post('/api/quotes', async (request, reply) => {
     const input = CreateQuoteInputSchema.parse(request.body);
-    const query = request.query as { locale?: string };
-    const locale = LocaleSchema.safeParse(query.locale).data ?? 'es';
-    const result = await service.ingestQuote(input, locale);
+    const result = await service.ingestQuote(input);
     return reply.status(201).send(result);
   });
 
@@ -72,10 +69,8 @@ export function buildServer(service: TriageService): FastifyInstance {
     return { draft };
   });
 
-  app.get('/api/report', async (request) => {
-    const query = request.query as { locale?: string };
-    const locale = LocaleSchema.safeParse(query.locale).data ?? 'es';
-    return service.getReport(locale);
+  app.get('/api/report', async () => {
+    return service.getReport();
   });
 
   app.patch('/api/rfq', async (request) => {

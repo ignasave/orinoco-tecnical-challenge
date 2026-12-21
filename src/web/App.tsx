@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Cpu, FileBarChart2, Mail, Plus, RotateCcw, Scale, Zap } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ExtractedField, Locale, QuoteDocument } from '../contracts/index.js';
+import type { ExtractedField, QuoteDocument } from '../contracts/index.js';
 import { api } from './api.js';
 import { AddQuoteModal } from './components/AddQuoteModal.js';
 import { ComparisonMatrix } from './components/ComparisonMatrix.js';
@@ -14,7 +14,6 @@ type ActiveTab = 'comparison' | 'decisions' | 'drafts' | 'report';
 
 export function App() {
   const { t } = useTranslation();
-  const locale: Locale = 'es';
   const queryClient = useQueryClient();
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('comparison');
@@ -39,8 +38,8 @@ export function App() {
   }, [workspaceQuery.data?.rfq]);
 
   const reportQuery = useQuery({
-    queryKey: ['report', locale],
-    queryFn: () => api.getReport(locale),
+    queryKey: ['report'],
+    queryFn: api.getReport,
     enabled: activeTab === 'report',
   });
 
@@ -50,7 +49,7 @@ export function App() {
   };
 
   const createQuoteMutation = useMutation({
-    mutationFn: (input: Parameters<typeof api.createQuote>[0]) => api.createQuote(input, locale),
+    mutationFn: api.createQuote,
     onSuccess: async () => {
       setAddOpen(false);
       await refreshAll();
@@ -271,7 +270,6 @@ export function App() {
         {activeTab === 'comparison' && (
           <ComparisonMatrix
             evaluation={evaluation}
-            locale={locale}
             onInspect={(document, field) => setInspected({ document, field })}
           />
         )}

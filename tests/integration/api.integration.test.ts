@@ -234,7 +234,7 @@ describe('Orinoco API + SQLite integration', () => {
         isLiveEnabled: () => false,
         extract: extractSpy,
       });
-      const report = await freshService.getReport('es');
+      const report = await freshService.getReport();
       expect(report.decisions).toHaveLength(1);
       expect(report.markdown).toContain('request_clarification');
       expect(report.markdown).toContain('1.500 kVA PRP');

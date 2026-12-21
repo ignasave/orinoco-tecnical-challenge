@@ -52,7 +52,7 @@ async function main() {
   try {
     const freshService = new TriageService(reopened.db, new OpenAiQuoteExtractor({ apiKey: '' }));
     const workspace = await freshService.getWorkspace();
-    const report = await freshService.getReport('es');
+    const report = await freshService.getReport();
 
     const quoteC = workspace.evaluation.comparable.find((q) => q.document.code === 'C');
     const quoteB = workspace.evaluation.needsClarification.find((q) => q.document.code === 'B');

@@ -156,7 +156,7 @@ export async function seedOrinocoDatabase(db: AppDb): Promise<void> {
     }
 
     const evaluation = evaluateQuotes(rfq, loadedDocs);
-    const drafts = buildSupplierDrafts(evaluation, 'es');
+    const drafts = buildSupplierDrafts(evaluation);
     const now = new Date().toISOString();
 
     for (const draft of drafts) {

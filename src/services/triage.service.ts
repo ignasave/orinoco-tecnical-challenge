@@ -5,7 +5,6 @@ import type {
   CreateQuoteInput,
   DecisionRecord,
   ExtractedField,
-  Locale,
   QuoteDocument,
   ReasonCode,
   RfqConfig,
@@ -52,7 +51,11 @@ export class TriageService {
 
     const rfqRow = rfqRows[0];
     if (!rfqRow) {
-      throw new AppError('NOT_FOUND', 'RFQ configuration not found. Run db:seed first.', 404);
+      throw new AppError(
+        'NOT_FOUND',
+        'No se encontró la configuración del RFQ. Ejecutá pnpm db:seed primero.',
+        404,
+      );
     }
 
     const rfq: RfqConfig = {
@@ -163,16 +166,13 @@ export class TriageService {
    * Cost optimization: computes SHA-256 before calling the LLM; exact duplicates skip
    * LLM extraction (0 tokens) and reuse the canonical document's verified fields.
    */
-  async ingestQuote(
-    input: CreateQuoteInput,
-    locale: Locale = 'es',
-  ): Promise<{ quote: QuoteDocument }> {
+  async ingestQuote(input: CreateQuoteInput): Promise<{ quote: QuoteDocument }> {
     const { rfq, documents } = await this.loadRfqAndDocs();
 
     if (documents.some((d) => d.code.toLowerCase() === input.code.toLowerCase())) {
       throw new AppError(
         'VALIDATION_ERROR',
-        `A quote with code "${input.code}" already exists.`,
+        `Ya existe una cotización con el código "${input.code}".`,
         409,
         { field: 'code' },
       );
@@ -214,9 +214,7 @@ export class TriageService {
     };
 
     const nextEvaluation = evaluateQuotes(rfq, [...documents, newDoc]);
-    const generatedDraft = buildSupplierDrafts(nextEvaluation, locale).find(
-      (d) => d.documentId === docId,
-    );
+    const generatedDraft = buildSupplierDrafts(nextEvaluation).find((d) => d.documentId === docId);
 
     await this.db.transaction(async (tx) => {
       await tx.insert(quoteDocuments).values({
@@ -272,7 +270,7 @@ export class TriageService {
     if (input.documentId) {
       const targetDoc = documents.find((d) => d.id === input.documentId);
       if (!targetDoc) {
-        throw new AppError('NOT_FOUND', 'Target quote document not found.', 404);
+        throw new AppError('NOT_FOUND', 'No se encontró la cotización objetivo.', 404);
       }
       documentCode = targetDoc.code;
     }
@@ -319,7 +317,7 @@ export class TriageService {
 
     const existing = existingRows[0];
     if (!existing) {
-      throw new AppError('NOT_FOUND', 'Supplier inquiry draft not found.', 404);
+      throw new AppError('NOT_FOUND', 'No se encontró el borrador de consulta.', 404);
     }
 
     const now = new Date().toISOString();
@@ -347,11 +345,11 @@ export class TriageService {
     };
   }
 
-  async getReport(locale: Locale = 'es'): Promise<ComparisonReport> {
+  async getReport(): Promise<ComparisonReport> {
     const { rfq, documents } = await this.loadRfqAndDocs();
     const evaluation = evaluateQuotes(rfq, documents);
     const decisionList = await this.loadDecisions(rfq.id);
-    return buildComparisonReport(evaluation, decisionList, locale);
+    return buildComparisonReport(evaluation, decisionList);
   }
 
   async updateRfqConfig(input: UpdateRfqInput): Promise<WorkspacePayload> {
